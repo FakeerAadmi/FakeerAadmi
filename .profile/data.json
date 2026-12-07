@@ -1,5 +1,5 @@
 {
- "key": "7060dfae",
+ "key": "b17e36ef",
  "stars": 0,
  "contributions": 139,
  "repos": 9,
@@ -109,9 +109,13 @@
    {
     "c": 0,
     "day": 6,
+    "today": false
+   },
+   {
+    "c": 0,
+    "day": 7,
     "today": true
    },
-   null,
    null,
    null,
    null,
