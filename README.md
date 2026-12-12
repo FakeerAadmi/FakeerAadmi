@@ -3,9 +3,9 @@
   <img src="assets/hero-light.svg?v=3" width="100%" alt="skult">
 </picture>
 
-Studied human behaviour for years, which mostly taught me how to rationalise spending four hours arguing with a stylesheet at two in the morning.
+Trained in psychology, which has been of zero help with my habit of spending weekends fixing knackered hardware and arguing with CSS.
 
-I build interfaces, poke about inside phones, and meddle with whatever old or new hardware happens to be within arm's reach — slowly wiring my flat into something that ought to require planning permission.
+Mostly building frontends, tinkering with Android, and turning a normal flat into a mild fire hazard.
 
 ---
 
