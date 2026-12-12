@@ -1,11 +1,9 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=3">
-  <img src="assets/hero-light.svg?v=3" width="100%" alt="skult">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg?v=4">
+  <img src="assets/hero-light.svg?v=4" width="100%" alt="skult">
 </picture>
 
-Trained in psychology, which has been of zero help with my habit of spending weekends fixing knackered hardware and arguing with CSS.
-
-Mostly building frontends, tinkering with Android, and turning a normal flat into a mild fire hazard.
+Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 ---
 

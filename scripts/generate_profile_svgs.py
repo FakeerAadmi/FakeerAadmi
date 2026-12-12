@@ -102,10 +102,9 @@ def serif_paths(text, x, y, font_size, fill):
 
 def render_hero(theme_name):
     t = THEMES[theme_name]
-    glyphs = serif_paths("skult", 0, 56, 56, t["text"])
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="96" viewBox="0 0 840 96" fill="none">
+    glyphs = serif_paths("skult", 0, 52, 56, t["text"])
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="68" viewBox="0 0 840 68" fill="none">
   {glyphs}
-  <text x="2" y="84" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5">Psychologist by training. Unqualified tinkerer by compulsion.</text>
 </svg>'''
     with open(os.path.join(OUT_DIR, f"hero-{theme_name}.svg"), "w") as f:
         f.write(svg)
