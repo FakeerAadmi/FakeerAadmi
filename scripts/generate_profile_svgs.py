@@ -1,15 +1,29 @@
 #!/usr/bin/env python3
-"""Generates ultra-minimal dark/light SVGs for S.'s GitHub profile:
-- header-{dark,light}.svg
+"""Generates ultra-minimal dark/light SVGs with embedded Instrument Serif
+for S.'s GitHub profile:
+- header-{dark,light}.svg (containerless)
+- heading-{chess,work}-{dark,light}.svg (containerless)
 - stats-{dark,light}.svg
-- chess-1-{dark,light}.svg
-- chess-2-{dark,light}.svg
+- chess-{1,2}-{dark,light}.svg
 """
 
+import base64
 import os
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
+FONT_PATH = "/Users/shreyas/Documents/TrueSmartHome/docker/home-dashboard/static/fonts/instrument-serif-400.woff2"
 os.makedirs(OUT_DIR, exist_ok=True)
+
+with open(FONT_PATH, "rb") as ff:
+    FONT_B64 = base64.b64encode(ff.read()).decode("ascii")
+
+FONT_STYLE = (
+    "<defs><style>"
+    "@font-face { font-family: 'Instrument Serif'; "
+    f"src: url('data:font/woff2;base64,{FONT_B64}') format('woff2'); "
+    "font-weight: 400; font-style: normal; }"
+    "</style></defs>"
+)
 
 THEMES = {
     "dark": {
@@ -73,12 +87,22 @@ PIECE_PATHS = {
 
 def render_header(theme_name):
     t = THEMES[theme_name]
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="120" viewBox="0 0 840 120" fill="none">
-  <rect x="0.5" y="0.5" width="839" height="119" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>
-  <text x="36" y="54" fill="{t["text"]}" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="400">S.</text>
-  <text x="36" y="88" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5">Psychologist by training. Unqualified tinkerer by compulsion.</text>
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="92" viewBox="0 0 840 92" fill="none">
+  {FONT_STYLE}
+  <text x="0" y="50" fill="{t["text"]}" font-family="'Instrument Serif', Georgia, serif" font-size="54" font-weight="400">S.</text>
+  <text x="0" y="78" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5">Psychologist by training. Unqualified tinkerer by compulsion.</text>
 </svg>'''
     with open(os.path.join(OUT_DIR, f"header-{theme_name}.svg"), "w") as f:
+        f.write(svg)
+
+
+def render_heading(theme_name, slug, label):
+    t = THEMES[theme_name]
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="38" viewBox="0 0 840 38" fill="none">
+  {FONT_STYLE}
+  <text x="0" y="28" fill="{t["text"]}" font-family="'Instrument Serif', Georgia, serif" font-size="28" font-weight="400">{label}</text>
+</svg>'''
+    with open(os.path.join(OUT_DIR, f"heading-{slug}-{theme_name}.svg"), "w") as f:
         f.write(svg)
 
 
@@ -107,15 +131,16 @@ def render_stats(theme_name):
         lx += 132
 
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="152" viewBox="0 0 840 152" fill="none">
+  {FONT_STYLE}
   <rect x="0.5" y="0.5" width="839" height="151" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>
 
-  <text x="36" y="54" fill="{t["text"]}" font-family="Georgia, serif" font-size="30">226</text>
+  <text x="36" y="54" fill="{t["text"]}" font-family="'Instrument Serif', Georgia, serif" font-size="36">226</text>
   <text x="36" y="74" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Contributions</text>
 
-  <text x="292" y="54" fill="{t["text"]}" font-family="Georgia, serif" font-size="30">214</text>
+  <text x="292" y="54" fill="{t["text"]}" font-family="'Instrument Serif', Georgia, serif" font-size="36">214</text>
   <text x="292" y="74" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Commits</text>
 
-  <text x="548" y="54" fill="{t["text"]}" font-family="Georgia, serif" font-size="30">23</text>
+  <text x="548" y="54" fill="{t["text"]}" font-family="'Instrument Serif', Georgia, serif" font-size="36">23</text>
   <text x="548" y="74" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Repositories</text>
 
   <clipPath id="bar-clip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="6" rx="3"/></clipPath>
@@ -190,6 +215,8 @@ def render_chess(theme_name, idx, fen, caption, highlights):
 def main():
     for theme in ("dark", "light"):
         render_header(theme)
+        render_heading(theme, "chess", "Two Games in Progress")
+        render_heading(theme, "work", "Selected Work")
         render_stats(theme)
         render_chess(
             theme,
@@ -205,7 +232,7 @@ def main():
             "White to move · 15. — someone is quietly running out of squares.",
             ["c8", "b6"],
         )
-    print("Generated minimal SVGs in", OUT_DIR)
+    print("Generated containerless expressive SVGs in", OUT_DIR)
 
 
 if __name__ == "__main__":
