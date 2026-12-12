@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Generates minimalist dark/light SVGs for FakeerAadmi's GitHub profile:
+"""Generates ultra-minimal dark/light SVGs for S.'s GitHub profile:
 - header-{dark,light}.svg
 - stats-{dark,light}.svg
 - chess-1-{dark,light}.svg
@@ -13,7 +13,6 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 THEMES = {
     "dark": {
-        "bg": "#0d1117",
         "card": "#161b22",
         "border": "#30363d",
         "text": "#f0f6fc",
@@ -27,7 +26,6 @@ THEMES = {
         "b_stroke": "#cdd9e5",
     },
     "light": {
-        "bg": "#ffffff",
         "card": "#f6f8fa",
         "border": "#d0d7de",
         "text": "#1f2328",
@@ -42,7 +40,6 @@ THEMES = {
     },
 }
 
-# Clean Staunton-inspired silhouettes on a 45x45 viewBox
 PIECE_PATHS = {
     "K": [
         "M22.5 11.63V6M20 8h5",
@@ -76,12 +73,10 @@ PIECE_PATHS = {
 
 def render_header(theme_name):
     t = THEMES[theme_name]
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="148" viewBox="0 0 840 148" fill="none">
-  <rect x="0.5" y="0.5" width="839" height="147" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>
-  <text x="36" y="60" fill="{t["text"]}" font-family="Georgia, 'Times New Roman', serif" font-size="36" font-weight="400" letter-spacing="-0.5">Shreyas Kulthe</text>
-  <text x="804" y="54" text-anchor="end" fill="{t["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="13">@FakeerAadmi · Nashik, IN</text>
-  <line x1="36" y1="82" x2="804" y2="82" stroke="{t["border"]}" stroke-width="1"/>
-  <text x="36" y="114" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="15">Psychologist by training. Hardware &amp; frontend tinkerer by questionable life choices.</text>
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="120" viewBox="0 0 840 120" fill="none">
+  <rect x="0.5" y="0.5" width="839" height="119" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>
+  <text x="36" y="54" fill="{t["text"]}" font-family="Georgia, 'Times New Roman', serif" font-size="38" font-weight="400">S.</text>
+  <text x="36" y="88" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5">Psychologist by training. Unqualified tinkerer by compulsion.</text>
 </svg>'''
     with open(os.path.join(OUT_DIR, f"header-{theme_name}.svg"), "w") as f:
         f.write(svg)
@@ -94,38 +89,36 @@ def render_stats(theme_name):
         ("Kotlin", 18, "#A97BFF"),
         ("JavaScript", 18, "#f1e05a"),
         ("HTML / CSS", 14, "#e34c26"),
-        ("C++ / Java / Shell", 15, "#8b949e"),
+        ("Other", 15, "#8b949e"),
     ]
-    bar_x, bar_y, bar_w = 36, 126, 768
+    bar_x, bar_y, bar_w = 36, 98, 768
     bar_rects = []
     cur_x = bar_x
-    for name, pct, color in langs:
+    for _name, pct, color in langs:
         w = round(bar_w * pct / 100, 1)
-        bar_rects.append(f'<rect x="{cur_x}" y="{bar_y}" width="{w}" height="8" fill="{color}"/>')
+        bar_rects.append(f'<rect x="{cur_x}" y="{bar_y}" width="{w}" height="6" fill="{color}"/>')
         cur_x += w
 
     legend_items = []
     lx = 36
     for name, pct, color in langs:
-        legend_items.append(f'<circle cx="{lx + 4}" cy="154" r="4" fill="{color}"/>')
-        legend_items.append(f'<text x="{lx + 14}" y="158" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">{name} {pct}%</text>')
-        lx += 148
+        legend_items.append(f'<circle cx="{lx + 4}" cy="126" r="3.5" fill="{color}"/>')
+        legend_items.append(f'<text x="{lx + 13}" y="130" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">{name} {pct}%</text>')
+        lx += 132
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="184" viewBox="0 0 840 184" fill="none">
-  <rect x="0.5" y="0.5" width="839" height="183" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>
-  <text x="36" y="38" fill="{t["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12" letter-spacing="0.8">TELEMETRY</text>
-  <text x="804" y="38" text-anchor="end" fill="{t["muted"]}" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="12">LAST 12 MONTHS</text>
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="152" viewBox="0 0 840 152" fill="none">
+  <rect x="0.5" y="0.5" width="839" height="151" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>
 
-  <text x="36" y="82" fill="{t["text"]}" font-family="Georgia, serif" font-size="32">226</text>
-  <text x="36" y="102" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Contributions</text>
+  <text x="36" y="54" fill="{t["text"]}" font-family="Georgia, serif" font-size="30">226</text>
+  <text x="36" y="74" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Contributions</text>
 
-  <text x="292" y="82" fill="{t["text"]}" font-family="Georgia, serif" font-size="32">214</text>
-  <text x="292" y="102" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Commits shipped</text>
+  <text x="292" y="54" fill="{t["text"]}" font-family="Georgia, serif" font-size="30">214</text>
+  <text x="292" y="74" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Commits</text>
 
-  <text x="548" y="82" fill="{t["text"]}" font-family="Georgia, serif" font-size="32">23</text>
-  <text x="548" y="102" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Public repositories</text>
+  <text x="548" y="54" fill="{t["text"]}" font-family="Georgia, serif" font-size="30">23</text>
+  <text x="548" y="74" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Repositories</text>
 
-  <clipPath id="bar-clip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="8" rx="4"/></clipPath>
+  <clipPath id="bar-clip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="6" rx="3"/></clipPath>
   <g clip-path="url(#bar-clip)">{"".join(bar_rects)}</g>
   {"".join(legend_items)}
 </svg>'''
@@ -146,11 +139,11 @@ def parse_fen(fen):
     return board
 
 
-def render_chess(theme_name, idx, fen, title, subtitle, highlights):
+def render_chess(theme_name, idx, fen, caption, highlights):
     t = THEMES[theme_name]
     board = parse_fen(fen)
     sq = 40
-    ox, oy = 32, 54
+    ox, oy = 32, 24
     hi_set = set(highlights)
 
     squares_svg = []
@@ -159,10 +152,10 @@ def render_chess(theme_name, idx, fen, title, subtitle, highlights):
 
     files = "abcdefgh"
     for r in range(8):
-        coords_svg.append(f'<text x="18" y="{oy + r * sq + 25}" text-anchor="middle" fill="{t["muted"]}" font-family="ui-monospace, Menlo, monospace" font-size="11">{8 - r}</text>')
+        coords_svg.append(f'<text x="18" y="{oy + r * sq + 25}" text-anchor="middle" fill="{t["muted"]}" font-family="ui-monospace, Menlo, monospace" font-size="10.5">{8 - r}</text>')
         for c in range(8):
             if r == 7:
-                coords_svg.append(f'<text x="{ox + c * sq + 20}" y="{oy + 8 * sq + 18}" text-anchor="middle" fill="{t["muted"]}" font-family="ui-monospace, Menlo, monospace" font-size="11">{files[c]}</text>')
+                coords_svg.append(f'<text x="{ox + c * sq + 20}" y="{oy + 8 * sq + 17}" text-anchor="middle" fill="{t["muted"]}" font-family="ui-monospace, Menlo, monospace" font-size="10.5">{files[c]}</text>')
             coord = f"{files[c]}{8 - r}"
             x, y = ox + c * sq, oy + r * sq
             is_light = (r + c) % 2 == 0
@@ -182,15 +175,13 @@ def render_chess(theme_name, idx, fen, title, subtitle, highlights):
                 )
                 pieces_svg.append(f'<g transform="translate({x},{y}) scale({scale:.4f})">{path_els}</g>')
 
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="384" height="422" viewBox="0 0 384 422" fill="none">
-  <rect x="0.5" y="0.5" width="383" height="421" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>
-  <text x="32" y="28" fill="{t["text"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="13" font-weight="600">{title}</text>
-  <text x="352" y="28" text-anchor="end" fill="{t["muted"]}" font-family="ui-monospace, Menlo, monospace" font-size="11">{subtitle}</text>
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="384" height="390" viewBox="0 0 384 390" fill="none">
+  <rect x="0.5" y="0.5" width="383" height="389" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>
   <rect x="{ox - 0.5}" y="{oy - 0.5}" width="{8 * sq + 1}" height="{8 * sq + 1}" stroke="{t["border"]}"/>
   {"".join(squares_svg)}
   {"".join(pieces_svg)}
   {"".join(coords_svg)}
-  <text x="32" y="406" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">{ "Black to play · opposite-side castling" if idx == 1 else "White to play · central tension" }</text>
+  <text x="32" y="376" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">{caption}</text>
 </svg>'''
     with open(os.path.join(OUT_DIR, f"chess-{idx}-{theme_name}.svg"), "w") as f:
         f.write(svg)
@@ -204,19 +195,17 @@ def main():
             theme,
             1,
             "r3k2r/1p1nbppp/p2ppn2/8/3NP1P1/2N1BP2/PPPQ3P/2KR1B1R b kq - 2 13",
-            "Board I · Sicilian Najdorf",
-            "Move 13",
+            "Black to move · 13... — things are about to get unpleasantly sharp.",
             ["d1", "c1"],
         )
         render_chess(
             theme,
             2,
             "2r2rk1/1b1nbppp/pq2pn2/1p6/3BP3/1BN2N2/PPPQ1PPP/3R1RK1 w - - 4 15",
-            "Board II · Queen's Gambit",
-            "Move 15",
+            "White to move · 15. — someone is quietly running out of squares.",
             ["c8", "b6"],
         )
-    print("Generated all SVGs in", OUT_DIR)
+    print("Generated minimal SVGs in", OUT_DIR)
 
 
 if __name__ == "__main__":
