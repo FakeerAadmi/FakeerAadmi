@@ -6,6 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
+> *We suffer more in imagination than reality*
 <!-- daily-badge:end -->
 
 ---
