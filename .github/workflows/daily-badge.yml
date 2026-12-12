@@ -1,0 +1,18 @@
+name: daily-badge
+on:
+  schedule:
+    - cron: "30 18 * * *"
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: in-c0/daily-badge@v2
+        with:
+          pack: stoic,tech-facts
+          tz: Asia/Kolkata
+          seed: skult
+          template: "> *{message}*"

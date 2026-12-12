@@ -5,9 +5,21 @@
 
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
-<p>
-  <img src="https://badge.ava.kim/badge.svg?tz=Asia/Kolkata&pack=stoic,tech-facts&style=flat-square&color=24292f&label=today&seed=skult" alt="Daily Badge" />
-</p>
+<!-- daily-badge:start -->
+<!-- daily-badge:end -->
+
+---
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-work-dark.svg?v=3">
+  <img src="assets/heading-work-light.svg?v=3" width="100%" alt="Selected Work">
+</picture>
+
+- **[TrueSmartHome](https://github.com/FakeerAadmi/TrueSmartHome)** — Local-first home OS, offline knowledge archive, and a needlessly posh British butler.
+- **[Sonora](https://github.com/FakeerAadmi/Sonora)** — Native Android music player bridging self-hosted audio and streaming.
+- **[pulse-app](https://github.com/FakeerAadmi/pulse-app)** — Habit-recovery and breathing companion with Stealth Mode, widgets, and Quick Tile.
+- **[bedroom-studios](https://github.com/FakeerAadmi/bedroom-studios)** — Brutalist desk objects and small-batch hardware experiments.
+- **[weather.gg](https://github.com/FakeerAadmi/weather.gg)** — Daily mystery city guessing game driven by a live procedural sky.
 
 ---
 
@@ -44,19 +56,6 @@ Psychologist by training. Building frontend interfaces, working with Android, an
     <img src="output/bonsai.gif" width="280" alt="git-bonsai" />
   </a>
 </div>
-
----
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-work-dark.svg?v=3">
-  <img src="assets/heading-work-light.svg?v=3" width="100%" alt="Selected Work">
-</picture>
-
-- **[TrueSmartHome](https://github.com/FakeerAadmi/TrueSmartHome)** — Local-first home OS, offline knowledge archive, and a needlessly posh British butler.
-- **[Sonora](https://github.com/FakeerAadmi/Sonora)** — Native Android music player bridging self-hosted audio and streaming.
-- **[pulse-app](https://github.com/FakeerAadmi/pulse-app)** — Habit-recovery and breathing companion with Stealth Mode, widgets, and Quick Tile.
-- **[bedroom-studios](https://github.com/FakeerAadmi/bedroom-studios)** — Brutalist desk objects and small-batch hardware experiments.
-- **[weather.gg](https://github.com/FakeerAadmi/weather.gg)** — Daily mystery city guessing game driven by a live procedural sky.
 
 <p align="center">
   <a href="https://shreyaswho.com">shreyaswho.com</a> &nbsp;&middot;&nbsp; <a href="https://github.com/FakeerAadmi?tab=repositories">Repositories</a>
