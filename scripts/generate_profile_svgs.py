@@ -7,12 +7,13 @@ identically everywhere without external font loading.
 import os
 from fontTools.ttLib import TTFont
 from fontTools.pens.svgPathPen import SVGPathPen
+from fontTools.varLib.instancer import instantiateVariableFont
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
-FONT_PATH = "/Users/shreyas/Documents/TrueSmartHome/docker/home-dashboard/static/fonts/instrument-serif-400.woff2"
+FONT_PATH = "/tmp/Fraunces.ttf"
 os.makedirs(OUT_DIR, exist_ok=True)
 
-FONT = TTFont(FONT_PATH)
+FONT = instantiateVariableFont(TTFont(FONT_PATH), {"opsz": 72, "wght": 500, "SOFT": 50, "WONK": 1})
 CMAP = FONT.getBestCmap()
 GLYPH_SET = FONT.getGlyphSet()
 UNITS_PER_EM = FONT["head"].unitsPerEm
@@ -101,7 +102,7 @@ def serif_paths(text, x, y, font_size, fill):
 
 def render_hero(theme_name):
     t = THEMES[theme_name]
-    glyphs = serif_paths("S.", 0, 56, 62, t["text"])
+    glyphs = serif_paths("skult", 0, 56, 56, t["text"])
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="96" viewBox="0 0 840 96" fill="none">
   {glyphs}
   <text x="2" y="84" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5">Psychologist by training. Unqualified tinkerer by compulsion.</text>
