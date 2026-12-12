@@ -5,6 +5,10 @@
 
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
+<p>
+  <img src="https://badge.ava.kim/badge.svg?tz=Asia/Kolkata&pack=stoic,tech-facts&style=flat-square&color=24292f&label=today&seed=skult" alt="Daily Badge" />
+</p>
+
 ---
 
 <picture>
@@ -33,6 +37,12 @@ Psychologist by training. Building frontend interfaces, working with Android, an
   <img src="assets/stats-light.svg?v=3" width="100%" alt="Stats">
 </picture>
 
+</div>
+
+<div align="center">
+  <a href="https://github.com/egorthinks/git-bonsai">
+    <img src="output/bonsai.gif" width="280" alt="git-bonsai" />
+  </a>
 </div>
 
 ---
