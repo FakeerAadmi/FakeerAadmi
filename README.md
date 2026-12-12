@@ -1,6 +1,6 @@
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
-  <img src="assets/header-light.svg" width="100%" alt="S.">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/hero-dark.svg">
+  <img src="assets/hero-light.svg" width="100%" alt="S.">
 </picture>
 
 Studied human behaviour for years, which mostly taught me how to rationalise spending four hours arguing with a stylesheet at two in the morning.
@@ -10,8 +10,8 @@ I build interfaces, poke about inside phones, and meddle with whatever old or ne
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-chess-dark.svg">
-  <img src="assets/heading-chess-light.svg" width="100%" alt="Two Games in Progress">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-chess-dark.svg?v=2">
+  <img src="assets/heading-chess-light.svg?v=2" width="100%" alt="Two Games in Progress">
 </picture>
 
 <div align="center">
@@ -31,8 +31,8 @@ I build interfaces, poke about inside phones, and meddle with whatever old or ne
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg">
-  <img src="assets/stats-light.svg" width="100%" alt="Stats">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/stats-dark.svg?v=2">
+  <img src="assets/stats-light.svg?v=2" width="100%" alt="Stats">
 </picture>
 
 </div>
@@ -40,8 +40,8 @@ I build interfaces, poke about inside phones, and meddle with whatever old or ne
 ---
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-work-dark.svg">
-  <img src="assets/heading-work-light.svg" width="100%" alt="Selected Work">
+  <source media="(prefers-color-scheme: dark)" srcset="assets/heading-work-dark.svg?v=2">
+  <img src="assets/heading-work-light.svg?v=2" width="100%" alt="Selected Work">
 </picture>
 
 - **[TrueSmartHome](https://github.com/FakeerAadmi/TrueSmartHome)** — Local-first home OS, offline knowledge archive, and a needlessly posh British butler.

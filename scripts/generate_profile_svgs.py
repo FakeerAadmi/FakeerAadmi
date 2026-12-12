@@ -1,29 +1,22 @@
 #!/usr/bin/env python3
-"""Generates ultra-minimal dark/light SVGs with embedded Instrument Serif
-for S.'s GitHub profile:
-- header-{dark,light}.svg (containerless)
-- heading-{chess,work}-{dark,light}.svg (containerless)
-- stats-{dark,light}.svg
-- chess-{1,2}-{dark,light}.svg
+"""Generates ultra-minimal dark/light SVGs with vector-outlined Instrument Serif
+glyphs (via fontTools SVGPathPen) so GitHub's Camo <img> proxy renders them
+identically everywhere without external font loading.
 """
 
-import base64
 import os
+from fontTools.ttLib import TTFont
+from fontTools.pens.svgPathPen import SVGPathPen
 
 OUT_DIR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "assets")
 FONT_PATH = "/Users/shreyas/Documents/TrueSmartHome/docker/home-dashboard/static/fonts/instrument-serif-400.woff2"
 os.makedirs(OUT_DIR, exist_ok=True)
 
-with open(FONT_PATH, "rb") as ff:
-    FONT_B64 = base64.b64encode(ff.read()).decode("ascii")
-
-FONT_STYLE = (
-    "<defs><style>"
-    "@font-face { font-family: 'Instrument Serif'; "
-    f"src: url('data:font/woff2;base64,{FONT_B64}') format('woff2'); "
-    "font-weight: 400; font-style: normal; }"
-    "</style></defs>"
-)
+FONT = TTFont(FONT_PATH)
+CMAP = FONT.getBestCmap()
+GLYPH_SET = FONT.getGlyphSet()
+UNITS_PER_EM = FONT["head"].unitsPerEm
+HMX = FONT["hmtx"].metrics
 
 THEMES = {
     "dark": {
@@ -85,22 +78,43 @@ PIECE_PATHS = {
 }
 
 
-def render_header(theme_name):
+def serif_paths(text, x, y, font_size, fill):
+    scale = font_size / UNITS_PER_EM
+    cursor_x = 0.0
+    paths = []
+    for ch in text:
+        gname = CMAP.get(ord(ch))
+        if not gname:
+            continue
+        pen = SVGPathPen(GLYPH_SET)
+        GLYPH_SET[gname].draw(pen)
+        d = pen.getCommands()
+        if d:
+            tx = x + cursor_x * scale
+            paths.append(
+                f'<path d="{d}" fill="{fill}" transform="translate({tx:.2f},{y:.2f}) scale({scale:.5f},{-scale:.5f})"/>'
+            )
+        adv, _ = HMX[gname]
+        cursor_x += adv
+    return "".join(paths)
+
+
+def render_hero(theme_name):
     t = THEMES[theme_name]
-    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="92" viewBox="0 0 840 92" fill="none">
-  {FONT_STYLE}
-  <text x="0" y="50" fill="{t["text"]}" font-family="'Instrument Serif', Georgia, serif" font-size="54" font-weight="400">S.</text>
-  <text x="0" y="78" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5">Psychologist by training. Unqualified tinkerer by compulsion.</text>
+    glyphs = serif_paths("S.", 0, 56, 62, t["text"])
+    svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="96" viewBox="0 0 840 96" fill="none">
+  {glyphs}
+  <text x="2" y="84" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif" font-size="14.5">Psychologist by training. Unqualified tinkerer by compulsion.</text>
 </svg>'''
-    with open(os.path.join(OUT_DIR, f"header-{theme_name}.svg"), "w") as f:
+    with open(os.path.join(OUT_DIR, f"hero-{theme_name}.svg"), "w") as f:
         f.write(svg)
 
 
 def render_heading(theme_name, slug, label):
     t = THEMES[theme_name]
+    glyphs = serif_paths(label, 0, 28, 30, t["text"])
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="38" viewBox="0 0 840 38" fill="none">
-  {FONT_STYLE}
-  <text x="0" y="28" fill="{t["text"]}" font-family="'Instrument Serif', Georgia, serif" font-size="28" font-weight="400">{label}</text>
+  {glyphs}
 </svg>'''
     with open(os.path.join(OUT_DIR, f"heading-{slug}-{theme_name}.svg"), "w") as f:
         f.write(svg)
@@ -130,17 +144,20 @@ def render_stats(theme_name):
         legend_items.append(f'<text x="{lx + 13}" y="130" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="11.5">{name} {pct}%</text>')
         lx += 132
 
+    n1 = serif_paths("226", 36, 54, 38, t["text"])
+    n2 = serif_paths("214", 292, 54, 38, t["text"])
+    n3 = serif_paths("23", 548, 54, 38, t["text"])
+
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" width="840" height="152" viewBox="0 0 840 152" fill="none">
-  {FONT_STYLE}
   <rect x="0.5" y="0.5" width="839" height="151" rx="14" fill="{t["card"]}" stroke="{t["border"]}"/>
 
-  <text x="36" y="54" fill="{t["text"]}" font-family="'Instrument Serif', Georgia, serif" font-size="36">226</text>
+  {n1}
   <text x="36" y="74" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Contributions</text>
 
-  <text x="292" y="54" fill="{t["text"]}" font-family="'Instrument Serif', Georgia, serif" font-size="36">214</text>
+  {n2}
   <text x="292" y="74" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Commits</text>
 
-  <text x="548" y="54" fill="{t["text"]}" font-family="'Instrument Serif', Georgia, serif" font-size="36">23</text>
+  {n3}
   <text x="548" y="74" fill="{t["muted"]}" font-family="-apple-system, BlinkMacSystemFont, sans-serif" font-size="12">Repositories</text>
 
   <clipPath id="bar-clip"><rect x="{bar_x}" y="{bar_y}" width="{bar_w}" height="6" rx="3"/></clipPath>
@@ -214,7 +231,7 @@ def render_chess(theme_name, idx, fen, caption, highlights):
 
 def main():
     for theme in ("dark", "light"):
-        render_header(theme)
+        render_hero(theme)
         render_heading(theme, "chess", "Two Games in Progress")
         render_heading(theme, "work", "Selected Work")
         render_stats(theme)
@@ -232,7 +249,7 @@ def main():
             "White to move · 15. — someone is quietly running out of squares.",
             ["c8", "b6"],
         )
-    print("Generated containerless expressive SVGs in", OUT_DIR)
+    print("Generated vector-outlined Instrument Serif SVGs in", OUT_DIR)
 
 
 if __name__ == "__main__":
