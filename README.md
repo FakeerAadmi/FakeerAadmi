@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *We suffer more in imagination than reality*
+> *The mouse was demoed in 1968's 'Mother of All Demos'*
 <!-- daily-badge:end -->
 
 ---
