@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *The mouse was demoed in 1968's 'Mother of All Demos'*
+> *It's not things that upset us, but our judgments*
 <!-- daily-badge:end -->
 
 ---
