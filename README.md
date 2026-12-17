@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *The first hard drive (IBM, 1956) stored ~5MB*
+> *Luck is preparation meeting opportunity*
 <!-- daily-badge:end -->
 
 ---
