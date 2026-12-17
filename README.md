@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *Luck is preparation meeting opportunity*
+> *The term 'robot' comes from a 1920 Czech play*
 <!-- daily-badge:end -->
 
 ---
