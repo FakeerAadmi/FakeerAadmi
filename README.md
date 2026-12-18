@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *The term 'robot' comes from a 1920 Czech play*
+> *Begin at once to live*
 <!-- daily-badge:end -->
 
 ---
