@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *Begin at once to live*
+> *The first spam email was sent in 1978*
 <!-- daily-badge:end -->
 
 ---
