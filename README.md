@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *The GIF format turns 40 in the late 2020s*
+> *Don't explain your philosophy. Embody it.*
 <!-- daily-badge:end -->
 
 ---
