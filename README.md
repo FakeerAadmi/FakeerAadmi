@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *How long will you wait to demand the best of yourself?*
+> *The GIF format turns 40 in the late 2020s*
 <!-- daily-badge:end -->
 
 ---
