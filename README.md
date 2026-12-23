@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *Don't explain your philosophy. Embody it.*
+> *The first iPhone launched in 2007*
 <!-- daily-badge:end -->
 
 ---
