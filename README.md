@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *The best revenge is not to be like them*
+> *The word 'byte' was coined in 1956*
 <!-- daily-badge:end -->
 
 ---
