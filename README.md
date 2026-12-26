@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *The word 'byte' was coined in 1956*
+> *He who fears death will never do anything worthy*
 <!-- daily-badge:end -->
 
 ---
