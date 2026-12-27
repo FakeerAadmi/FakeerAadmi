@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *He who fears death will never do anything worthy*
+> *The first computer virus for PCs was 'Brain' (1986)*
 <!-- daily-badge:end -->
 
 ---
