@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *The first computer virus for PCs was 'Brain' (1986)*
+> *Receive without pride, let go without attachment*
 <!-- daily-badge:end -->
 
 ---
