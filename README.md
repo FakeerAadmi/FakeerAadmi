@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *Receive without pride, let go without attachment*
+> *The first version of Windows shipped in 1985*
 <!-- daily-badge:end -->
 
 ---
