@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *The first version of Windows shipped in 1985*
+> *A gem cannot be polished without friction*
 <!-- daily-badge:end -->
 
 ---
