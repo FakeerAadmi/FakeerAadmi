@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *A gem cannot be polished without friction*
+> *HTTP 418 means 'I'm a teapot'*
 <!-- daily-badge:end -->
 
 ---
