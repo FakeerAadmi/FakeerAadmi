@@ -6,7 +6,7 @@
 Psychologist by training. Building frontend interfaces, working with Android, and tinkering with hardware, old and new.
 
 <!-- daily-badge:start -->
-> *HTTP 418 means 'I'm a teapot'*
+> *The best revenge is not to be like them*
 <!-- daily-badge:end -->
 
 ---
